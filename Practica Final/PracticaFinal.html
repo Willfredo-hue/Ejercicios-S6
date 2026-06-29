@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarea de Ejercicios</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h2 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .resultado {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #eef2f7;
+            border-left: 5px solid #3498db;
+            white-space: pre-line; /* Para que respete los saltos de línea en los saludos */
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Ejercicio 1: Saludos</h2>
+        <label>Ingrese nombres separados por espacios:</label>
+        <input type="text" id="inputNombres" placeholder="Ej: Ada Greta Grace">
+        <button onclick="ejecutarEjercicio1()">Saludar</button>
+        <div class="resultado" id="res1">Aquí aparecerán los saludos...</div>
+    </div>
+
+    <div class="card">
+        <h2>Ejercicio 2: Número Menor</h2>
+        <label>Ingrese números separados por espacios:</label>
+        <input type="text" id="inputMenor" placeholder="Ej: 5 12 3 9">
+        <button onclick="ejecutarEjercicio2()">Calcular Menor</button>
+        <div class="resultado" id="res2">Aquí aparecerá el número menor...</div>
+    </div>
+
+    <div class="card">
+        <h2>Ejercicio 3: Suma de Números</h2>
+        <label>Ingrese números separados por espacios:</label>
+        <input type="text" id="inputSuma" placeholder="Ej: 10 20 30">
+        <button onclick="ejecutarEjercicio3()">Sumar</button>
+        <div class="resultado" id="res3">Aquí aparecerá la suma...</div>
+    </div>
+
+    <div class="card">
+        <h2>Ejercicio 4: Buscar Existencia</h2>
+        <label>Ingrese valores separados por espacios:</label>
+        <input type="text" id="valoresEx" placeholder="Ej: 5 7 99 34">
+        <label>Valor a buscar:</label>
+        <input type="text" id="buscarEx" placeholder="Ej: 34">
+        <button onclick="ejecutarEjercicio4()">Verificar</button>
+        <div class="resultado" id="res4">Aquí se indicará si existe...</div>
+    </div>
+
+    <div class="card">
+        <h2>Ejercicio 5: Buscar Índice</h2>
+        <label>Ingrese valores separados por espacios:</label>
+        <input type="text" id="valoresInd" placeholder="Ej: 5 7 12 34">
+        <label>Valor a buscar el índice:</label>
+        <input type="text" id="buscarInd" placeholder="Ej: 12">
+        <button onclick="ejecutarEjercicio5()">Obtener Índice</button>
+        <div class="resultado" id="res5">Aquí aparecerá el índice...</div>
+    </div>
+
+</div>
+
+<script>
+    // --- LÓGICA EJERCICIO 1 ---
+    function ejecutarEjercicio1() {
+        const input = document.getElementById('inputNombres').value;
+        const nombres = input.split(' ').filter(n => n.trim() !== ""); // Filtra espacios dobles
+        
+        let saludos = "";
+        nombres.forEach(nombre => {
+            saludos += `¡Hola ${nombre}!\n`;
+        });
+        
+        document.getElementById('res1').innerText = saludos || "Por favor, ingrese nombres.";
+    }
+
+    // --- LÓGICA EJERCICIO 2 ---
+    function ejecutarEjercicio2() {
+        const input = document.getElementById('inputMenor').value;
+        if(!input.trim()) return document.getElementById('res2').innerText = "Ingrese números.";
+        
+        const numeros = input.split(' ').filter(n => n.trim() !== "").map(Number);
+        const menor = Math.min(...numeros);
+        
+        document.getElementById('res2').innerText = `El menor número ingresado es: ${menor}`;
+    }
+
+    // --- LÓGICA EJERCICIO 3 ---
+    function ejecutarEjercicio3() {
+        const input = document.getElementById('inputSuma').value;
+        if(!input.trim()) return document.getElementById('res3').innerText = "Ingrese números.";
+        
+        const numeros = input.split(' ').filter(n => n.trim() !== "").map(Number);
+        const sumaTotal = numeros.reduce((acc, num) => acc + num, 0);
+        
+        document.getElementById('res3').innerText = `La suma de todos los números es: ${sumaTotal}`;
+    }
+
+    // --- LÓGICA EJERCICIO 4 ---
+    function ejecutarEjercicio4() {
+        const valoresInput = document.getElementById('valoresEx').value;
+        const buscarInput = document.getElementById('buscarEx').value.trim();
+        
+        const valores = valoresInput.split(' ').filter(v => v.trim() !== "");
+        
+        if (valores.includes(buscarInput)) {
+            document.getElementById('res4').innerText = `El valor ${buscarInput} se encuentra entre los valores originales`;
+        } else {
+            document.getElementById('res4').innerText = `El valor ${buscarInput} NO se encuentra entre los valores originales`;
+        }
+    }
+
+    // --- LÓGICA EJERCICIO 5 ---
+    function ejecutarEjercicio5() {
+        const valoresInput = document.getElementById('valoresInd').value;
+        const buscarInput = document.getElementById('buscarInd').value.trim();
+        
+        const valores = valoresInput.split(' ').filter(v => v.trim() !== "");
+        const indice = valores.indexOf(buscarInput);
+        
+        if (indice !== -1) {
+            document.getElementById('res5').innerText = `El valor ${buscarInput} se encuentra en el índice ${indice}`;
+        } else {
+            document.getElementById('res5').innerText = `El valor ${buscarInput} no se ha encontrado`;
+        }
+    }
+</script>
+
+</body>
+</html>
